@@ -1,0 +1,71 @@
+@layer components {
+  /* Status Indicator */
+  .status-indicator {
+    @apply w-3 h-3 rounded-full inline-block mr-2;
+  }
+
+  .status-connected {
+    @apply bg-green-500;
+    animation: statusPulseGreen 2s infinite;
+  }
+
+  .status-qr {
+    @apply bg-yellow-500;
+    animation: statusPulseYellow 2s infinite;
+  }
+
+  .status-disconnected {
+    @apply bg-red-500;
+    animation: statusPulseRed 2s infinite;
+  }
+
+  /* Feature Cards */
+  .feature-card {
+    @apply transition-all duration-300 ease-in-out hover:-translate-y-1;
+  }
+
+  /* Button Styles */
+  .btn-refresh {
+    @apply transition-all duration-300 disabled:opacity-60 disabled:cursor-not-allowed;
+  }
+}
+
+@layer utilities {
+  /* Status Pulse Animations */
+  @keyframes statusPulseGreen {
+    0% {
+      box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.4);
+    }
+    70% {
+      box-shadow: 0 0 0 4px rgba(16, 185, 129, 0);
+    }
+    100% {
+      box-shadow: 0 0 0 0 rgba(16, 185, 129, 0);
+    }
+  }
+
+  @keyframes statusPulseYellow {
+    0% {
+      box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.4);
+    }
+    70% {
+      box-shadow: 0 0 0 4px rgba(245, 158, 11, 0);
+    }
+    100% {
+      box-shadow: 0 0 0 0 rgba(245, 158, 11, 0);
+    }
+  }
+
+  @keyframes statusPulseRed {
+    0% {
+      box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.4);
+    }
+    70% {
+      box-shadow: 0 0 0 4px rgba(239, 68, 68, 0);
+    }
+    100% {
+      box-shadow: 0 0 0 0 rgba(239, 68, 68, 0);
+    }
+  }
+}
+
